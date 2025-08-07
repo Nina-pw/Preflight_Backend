@@ -1,26 +1,60 @@
 type: collection.insomnia.rest/5.0
 name: pf-backend-todo
-meta:
-  id: wrk_c501cb97cc75466ca584001a9b679b30
-  created: 1751883307231
-  modified: 1751883307231
-  description: ""
-collection:
-  - url: http://localhost:3000/todo
-    name: Create
-    meta:
-      id: req_62a6aa786173452daf823119ba48d443
-      created: 1720142917465
-      modified: 1720143029445
-      isPrivate: false
-      description: ""
-      sortKey: -1720142917466
-    method: PUT
+resources:
+  - _id: req_register_001
+    parentId: null
+    name: Register
+    method: POST
+    url: http://localhost:3000/auth/register
     body:
       mimeType: application/json
-      text: |-
+      text: |
         {
-        	"title": "New Todo",
+          "email": "user@example.com",
+          "password": "userpassword"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    description: Register a new user
+
+  - _id: req_login_001
+    parentId: null
+    name: Login
+    method: POST
+    url: http://localhost:3000/auth/login
+    body:
+      mimeType: application/json
+      text: |
+        {
+          "email": "user@example.com",
+          "password": "userpassword"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    description: Login to receive JWT token
+
+  - _id: req_get_todos
+    parentId: null
+    name: Get Todos
+    method: GET
+    url: http://localhost:3000/todo
+    headers:
+      - name: Authorization
+        value: Bearer {{ _.jwt_token }}
+    description: Get all todos for the logged-in user
+
+  - _id: req_create_todo
+    parentId: null
+    name: Create Todo
+    method: PUT
+    url: http://localhost:3000/todo
+    body:
+      mimeType: application/json
+      text: |
+        {
+          "title": "New Todo",
           "description": "This is the description"
         }
     headers:
@@ -28,79 +62,18 @@ collection:
         value: application/json
       - name: Authorization
         value: Bearer {{ _.jwt_token }}
-    settings:
-      renderRequestBody: true
-      encodeUrl: true
-      followRedirects: global
-      cookies:
-        send: true
-        store: true
-      rebuildPath: true
-  - url: http://localhost:3000/todo
-    name: Query
-    meta:
-      id: req_06641d366f064088af26abb9902b56f0
-      created: 1720142933882
-      modified: 1720143015761
-      isPrivate: false
-      description: ""
-      sortKey: -1720142933882
-    method: GET
-    headers:
-      - name: Authorization
-        value: Bearer {{ _.jwt_token }}
-    settings:
-      renderRequestBody: true
-      encodeUrl: true
-      followRedirects: global
-      cookies:
-        send: true
-        store: true
-      rebuildPath: true
-  - url: http://localhost:3000/todo
-    name: Delete
-    meta:
-      id: req_f020c97f4f934b1bbbefa0975a03507d
-      created: 1720142974556
-      modified: 1720143059437
-      isPrivate: false
-      description: ""
-      sortKey: -1720142974556
-    method: DELETE
-    body:
-      mimeType: application/json
-      text: |-
-        {
-        	"id": "992910cd-8742-4721-8f5f-32b587abe8f0"
-        }
-    headers:
-      - name: Content-Type
-        value: application/json
-      - name: Authorization
-        value: Bearer {{ _.jwt_token }}
-    settings:
-      renderRequestBody: true
-      encodeUrl: true
-      followRedirects: global
-      cookies:
-        send: true
-        store: true
-      rebuildPath: true
-  - url: http://localhost:3000/todo
-    name: Edit
-    meta:
-      id: req_a7127eec30b4474ea5a5cacadd302b83
-      created: 1720143066950
-      modified: 1751883352711
-      isPrivate: false
-      description: ""
-      sortKey: -1720143066950
+    description: Create a new todo
+
+  - _id: req_update_todo
+    parentId: null
+    name: Update Todo
     method: PATCH
+    url: http://localhost:3000/todo
     body:
       mimeType: application/json
-      text: |-
+      text: |
         {
-        	"id": "83612636-2209-4b64-8fd6-dbfc23c25605",
+          "id": "REPLACE_WITH_TODO_ID",
           "title": "Updated Title",
           "description": "Updated description"
         }
@@ -109,81 +82,38 @@ collection:
         value: application/json
       - name: Authorization
         value: Bearer {{ _.jwt_token }}
-    settings:
-      renderRequestBody: true
-      encodeUrl: true
-      followRedirects: global
-      cookies:
-        send: true
-        store: true
-      rebuildPath: true
+    description: Update an existing todo
 
-  - url: http://localhost:3000/auth/login
-    name: Login
-    meta:
-      id: req_login_001
-      created: 1751900000000
-      modified: 1751900000000
-      isPrivate: false
-      description: "Login to get JWT token"
-      sortKey: -1751900000000
-    method: POST
+  - _id: req_delete_todo
+    parentId: null
+    name: Delete Todo
+    method: DELETE
+    url: http://localhost:3000/todo
     body:
       mimeType: application/json
-      text: |-
+      text: |
         {
-          "email": "user@example.com",
-          "password": "userpassword"
+          "id": "REPLACE_WITH_TODO_ID"
         }
     headers:
       - name: Content-Type
         value: application/json
-      - name: User-Agent
-        value: insomnia/9.3.2
-    settings:
-      renderRequestBody: true
-      encodeUrl: true
-      followRedirects: global
-      cookies:
-        send: true
-        store: true
-      rebuildPath: true
+      - name: Authorization
+        value: Bearer {{ _.jwt_token }}
+    description: Delete a specific todo
 
-  - url: http://localhost:3000/auth/register
-    name: Register
-    meta:
-      id: req_register_001
-      created: 1751901000000
-      modified: 1751901000000
-      isPrivate: false
-      description: "Register new user"
-      sortKey: -1751901000000
+  - _id: req_delete_all
+    parentId: null
+    name: Delete All Todos
     method: POST
-    body:
-      mimeType: application/json
-      text: |-
-        {
-          "email": "user@example.com",
-          "password": "userpassword"
-        }
+    url: http://localhost:3000/todo/all
     headers:
-      - name: Content-Type
-        value: application/json
-      - name: User-Agent
-        value: insomnia/9.3.2
+      - name: Authorization
+        value: Bearer {{ _.jwt_token }}
+    description: Delete all todos of the logged-in user
 
-cookieJar:
-  name: Default Jar
-  meta:
-    id: jar_8a0f68ca5cf24e3f8ff870929541118c
-    created: 1720142886458
-    modified: 1720142886458
-environments:
-  name: Base Environment
-  meta:
-    id: env_05f5a087b7424be4aac91451abf93e3d
-    created: 1720142886453
-    modified: 1720142886453
-    isPrivate: false
-  data:
-    jwt_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIyMTEyZWI4Yi1iYjhhLTQ1ZDEtODk3NC0zZjhkOGU1YTVhMzMiLCJlbWFpbCI6InBpcGlwaW1AZXhhbXBsZS5jb20iLCJpYXQiOjE3NTQ0MTA5MDAsImV4cCI6MTc1NDQxNDUwMH0.-kZRWzhKSGBylidzZf2xgKJqlfpWb2Q7yDmjadQ8oY
+  - _id: env_base
+    type: environment
+    name: Base Environment
+    data:
+      jwt_token: ""
